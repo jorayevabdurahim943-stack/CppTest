@@ -1,0 +1,288 @@
+/* UMUMIY DIZAYN */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #080e1c;
+    color: #f1f5f9;
+    min-height: 100vh;
+    padding: 30px 15px;
+}
+
+/* ASOSIY CONTAINER */
+.container {
+    max-width: 850px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #111c30;
+    border: 1px solid #263750;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+}
+
+/* SARLAVHALAR */
+h1 {
+    color: #60a5fa;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+h2 {
+    color: #60a5fa;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #e2e8f0;
+    margin: 18px 0;
+}
+
+/* MATNLAR */
+p {
+    color: #cbd5e1;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 14px;
+    margin: 15px 0;
+    background: #0b1425;
+    border: 1px solid #334b6b;
+    border-radius: 9px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+/* BARCHA TUGMALAR */
+button {
+    padding: 13px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #3b82f6;
+    transform: translateY(-2px);
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* TEST VAQT VA SAVOL */
+#timer {
+    color: #fbbf24;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+#questionNumber {
+    color: #60a5fa;
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+#questionText {
+    color: #f8fafc;
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 25px 0;
+}
+
+/* JAVOB VARIANTLARI */
+#options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.option {
+    width: 100%;
+    background: #1e2d45;
+    color: #e2e8f0;
+    text-align: left;
+    border: 1px solid #354b68;
+    padding: 16px;
+}
+
+.option:hover {
+    background: #263e60;
+    border-color: #60a5fa;
+}
+
+.option.correct {
+    background: #15803d;
+    color: white;
+    border-color: #22c55e;
+}
+
+.option.wrong {
+    background: #b91c1c;
+    color: white;
+    border-color: #ef4444;
+}
+
+/* KEYINGI SAVOL */
+#nextButton {
+    width: 100%;
+    margin-top: 15px;
+    background: #2563eb;
+}
+
+/* NATIJALAR */
+.result-info {
+    background: #1e2d45;
+    padding: 22px;
+    margin: 20px 0;
+    border: 1px solid #354b68;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.result-info p {
+    color: #e2e8f0;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+#wrongAnswers {
+    margin-top: 20px;
+}
+
+#wrongAnswers p {
+    background: #2b1b29;
+    border-left: 4px solid #ef4444;
+    padding: 15px;
+    border-radius: 8px;
+    color: #fca5a5;
+    white-space: pre-line;
+    margin: 12px 0;
+}
+
+/* TELEFONLAR UCHUN */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        margin: 15px auto;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    #questionText {
+        font-size: 18px;
+    }
+
+    .option {
+        padding: 13px;
+        font-size: 14px;
+    }
+}/* SAVOLLAR NAVIGATSIYASI */
+#questionNavigation {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+    padding: 16px;
+    background: #0b1425;
+    border: 1px solid #263750;
+    border-radius: 12px;
+}
+
+.nav-question {
+    padding: 10px 3px;
+    background: #334155;
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.nav-question.answered {
+    background: #15803d;
+}
+
+.nav-question.active {
+    background: #2563eb;
+    outline: 2px solid #60a5fa;
+}
+
+.nav-question:hover {
+    filter: brightness(1.2);
+}
+
+@media (max-width: 500px) {
+    #questionNavigation {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 6px;
+    }
+}
+#questionNavigation {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+}
+
+.nav-question {
+    height: 42px;
+    border: 1px solid #315b91;
+    border-radius: 7px;
+    background: #e8eef8;
+    color: #172b4d;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.nav-question:hover {
+    background: #b9d4ff;
+}
+
+.nav-question.answered {
+    background: #168653;
+    color: white;
+    border-color: #168653;
+}
+
+.nav-question.active {
+    background: #2563eb;
+    color: white;
+    border: 2px solid #0b3fae;
+    transform: scale(1.05);
+}
+
+@media (max-width: 600px) {
+    #questionNavigation {
+        grid-template-columns: repeat(5, 1fr);
+    }
+}

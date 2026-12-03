@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ Test Platformasi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <div id="welcomeScreen">
+            <h1>C++ Test Platformasi</h1>
+            <p>Bilimingizni sinab ko'ring!</p>
+
+            <input type="text" id="name"
+                   placeholder="Ismingizni kiriting">
+
+            <button onclick="startTest()">
+                Testni boshlash
+            </button>
+        </div>
+
+        <div id="testScreen" style="display:none;">
+            <h2 id="questionNumber"></h2>
+            <div id="questionNavigator"></div>
+            <h3 id="timer">Qolgan vaqt: 50:00</h3>
+            <h3 id="questionText"></h3>
+
+            <div id="options"></div>
+
+            <button id="nextButton"
+                    onclick="nextQuestion()" disabled>
+                Keyingi savol
+            </button>
+            <button id="finishButton" onclick="finishTest()">
+        Testni yakunlash
+        </button>
+        </div>
+
+<div id="resultScreen" style="display:none;">
+    <h2>Test yakunlandi!</h2>
+
+    <h3 id="resultText"></h3>
+
+    <div class="result-info">
+        <p>Jami savollar: <span id="total"></span></p>
+        <p>To'g'ri javoblar: <span id="correct"></span></p>
+        <p>Noto'g'ri javoblar: <span id="wrong"></span></p>
+        <p>Natija: <span id="percent"></span>%</p>
+    </div>
+    <h3>Xato javoblar</h3>
+    <div id="wrongAnswers"></div>
+
+    <button onclick="location.reload()">
+        Qayta boshlash
+    </button>
+</div>
+
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
